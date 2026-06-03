@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cultivo Sustentável - Projeto Agrinho</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🌱 Cultivo Sustentável</h1>
+        <p>Guia Interativo para o Pequeno Produtor Rural</p>
+    </header>
+
+    <main class="container">
+        
+        <section class="card">
+            <h2>📅 Calendário de Plantio Sustentável</h2>
+            <p>Selecione a estação atual para ver o que plantar na sua região:</p>
+            
+            <div class="botoes-estacoes">
+                <button onclick="filtrarCalendario('primavera')">Primavera</button>
+                <button onclick="filtrarCalendario('verao')">Verão</button>
+                <button onclick="filtrarCalendario('outono')">Outono</button>
+                <button onclick="filtrarCalendario('inverno')">Inverno</button>
+            </div>
+
+            <div id="resultado-calendario" class="resultado-box">
+                <p class="placeholder">Clique em uma estação para ver as recomendações de plantio.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🧪 Receitas de Defensivos Naturais</h2>
+            <p>Escolha um defensivo ecológico para ver a receita e o modo de preparo:</p>
+            
+            <select id="select-defensivo" onchange="mostrarReceita()">
+                <option value="">-- Selecione uma opção --</option>
+                <option value="bordalesa">Calda Bordalesa (Fungicida)</option>
+                <option value="fumo">Extrato de Fumo (Inseticida)</option>
+                <option value="alho">Solução de Alho (Repelente Geral)</option>
+            </select>
+
+            <div id="resultado-receita" class="resultado-box">
+                <p class="placeholder">Selecione um defensivo para exibir a receita.</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>🔄 Simulador de Rotação de Culturas</h2>
+            <p>Descubra qual a melhor sequência de plantio para não esgotar os nutrientes do solo:</p>
+            
+            <div class="simulador-rotacao">
+                <label for="cultura-atual">O que você plantou por último?</label>
+                <select id="cultura-atual">
+                    <option value="milho">Milho / Gramíneas (Consomem muito Nitrogênio)</option>
+                    <option value="tomate">Tomate / Solanáceas (Exigentes em nutrientes)</option>
+                    <option value="feijao">Feijão / Leguminosas (Fixam Nitrogênio no solo)</option>
+                </select>
+                <button onclick="calcularRotacao()">Calcular Próximo Plantio</button>
+            </div>
+
+            <div id="resultado-rotacao" class="resultado-box">
+                <p class="placeholder">O resultado da simulação aparecerá aqui.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Projeto Desenvolvido para o Programa Agrinho &copy; 2026 - Sustentabilidade no Campo</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
